@@ -1,19 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Outlet } from "react-router";
 import Navbar from './Navbar';
-import UserInfoContext from '../Contexts/UserInfoContext';
+import UserInfoProvider from '../Contexts/UserInfoProvider';
 
 
 const Root = () => {
 
-    const [user, setUser] = useState(false);
-
     return (
         <div>
-            <UserInfoContext.Provider value={{ user, setUser }}>
+            <UserInfoProvider>
                 <Navbar></Navbar>
                 <Outlet></Outlet>
-            </UserInfoContext.Provider>
+            </UserInfoProvider>
         </div>
     );
 };
